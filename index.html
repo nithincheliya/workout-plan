@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>WORKOUT PLAN</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0f172a;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --yt-red: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 40px;
+    }
+
+    .app-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .backup-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Home Screen */
+    .hero-header {
+      padding: 8px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .schedule-box {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--surface);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .schedule-header {
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .schedule-header span.hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .schedule-content {
+      display: none;
+      padding: 0 16px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .schedule-content.open {
+      display: block;
+      padding-top: 12px;
+    }
+
+    .schedule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .schedule-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .schedule-list li:last-child {
+      border-bottom: none;
+    }
+
+    .menu-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .menu-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      background: #ffffff;
+      border: 1.5px solid var(--text);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .menu-card:active {
+      background: var(--surface);
+    }
+
+    .menu-card-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .menu-label {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .menu-arrow {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    /* Warmup Plan */
+    .info-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: var(--surface);
+    }
+
+    .info-card h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .info-card p, .info-card li {
+      font-size: 0.86rem;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+    }
+
+    .section-heading {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin: 18px 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .stretch-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    .stretch-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .stretch-reps {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 2px 0 6px;
+    }
+
+    .stretch-desc {
+      font-size: 0.84rem;
+      color: #334155;
+    }
+
+    .warmup-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .warmup-table th, .warmup-table td {
+      border: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .warmup-table th {
+      background: var(--surface);
+      font-weight: 700;
+    }
+
+    /* Day Selector */
+    .day-list-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .day-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .day-card:active {
+      background: var(--surface);
+    }
+
+    .day-card-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .day-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .day-name {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .day-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Workout Session Cards */
+    .workout-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      background: #ffffff;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .workout-card-body {
+      padding: 14px;
+    }
+
+    .workout-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .workout-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .history-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--text);
+      background: #ffffff;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .history-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .set-grid-header {
+      display: grid;
+      grid-template-columns: 38px 68px 1fr 1fr 56px 38px;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .set-grid-row {
+      display: grid;
+      grid-template-columns: 38px 68px 1fr 1fr 56px 38px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .cell-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cell-target {
+      font-size: 0.76rem;
+      color: #334155;
+    }
+
+    .set-input {
+      width: 100%;
+      height: 38px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .set-input:focus {
+      outline: none;
+      border-color: var(--text);
+    }
+
+    .vol-cell {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check-btn.done {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .workout-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+    }
+
+    .total-vol-label {
+      font-weight: 800;
+    }
+
+    .save-ex-btn {
+      background: var(--text);
+      color: #ffffff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tutorial-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .play-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--yt-red);
+      color: #ffffff;
+      font-size: 0.65rem;
+    }
+
+    /* Progress Graph Card in History View */
+    .graph-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      background: var(--surface);
+    }
+
+    .graph-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .graph-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .graph-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .chart-canvas {
+      width: 100%;
+      height: 210px;
+      display: block;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    /* History View */
+    .history-session-block {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+
+    .history-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .history-date-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .history-date-val {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .del-entry-btn {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hist-grid-header, .hist-grid-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 1fr 1fr 1fr;
+      gap: 6px;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .hist-grid-header {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .hist-total {
+      margin-top: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    /* Cooldown Cards */
+    .cooldown-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .cooldown-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .cooldown-grid {
+      display: grid;
+      grid-template-columns: 50px 1fr 95px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cd-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .cd-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .cd-link {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 16px;
+      font-size: 0.9rem;
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <button class="back-btn" id="backBtn" style="display:none;" onclick="goBack()">‹</button>
+      <div class="page-title" id="topBarTitle">WORKOUT PLAN</div>
+    </div>
+    <div class="backup-btns">
+      <button class="btn-outline" onclick="exportLogs()">Export</button>
+      <button class="btn-outline" onclick="document.getElementById('importInput').click()">Import</button>
+      <input type="file" id="importInput" accept=".json" style="display:none;" onchange="importLogs(event)" />
+    </div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- 1. HOME VIEW -->
+    <div id="view-home" class="view active">
+      <div class="hero-header">
+        <div class="hero-title">WORKOUT PLAN</div>
+        <div class="hero-subtitle">NITHIN K — 5-DAY TRAINING SPLIT</div>
+      </div>
+
+      <div class="schedule-box">
+        <div class="schedule-header" onclick="toggleSchedule()">
+          <span>SCHEDULE ▾</span>
+          <span class="hint" id="scheduleHint">Tap to View</span>
+        </div>
+        <div class="schedule-content" id="scheduleContent">
+          <ul class="schedule-list">
+            <li><strong>Day 1</strong><span>Push / Chest, Shoulders, Triceps, Abs</span></li>
+            <li><strong>Day 2</strong><span>Pull / Back, Biceps, Rear Delts, Forearms</span></li>
+            <li><strong>Day 3</strong><span>Legs & Traps</span></li>
+            <li><strong>Rest Day</strong><span>Recovery Break</span></li>
+            <li><strong>Day 4</strong><span>Upper / Push + Leg Press & Abs</span></li>
+            <li><strong>Day 5</strong><span>Back, Hamstrings, Biceps & Forearms</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="menu-cards">
+        <div class="menu-card" onclick="openView('warmup')">
+          <div class="menu-card-left">
+            <div class="menu-icon">🔥</div>
+            <div class="menu-label">WARMUP PLAN</div>
+          </div>
+          <div class="menu-arrow">›</div>
+        </div>
+
+        <div class="menu-card" onclick="openView('days')">
+          <div class="menu-card-left">
+            <div class="menu-icon">🏋️</div>
+            <div class="menu-label">SESSION</div>
+          </div>
+          <div class="menu-arrow">›</div>
+        </div>
+
+        <div class="menu-card" onclick="openView('cooldown')">
+          <div class="menu-card-left">
+            <div class="menu-icon">🧘</div>
+            <div class="menu-label">COOL DOWN</div>
+          </div>
+          <div class="menu-arrow">›</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. WARMUP PLAN VIEW -->
+    <div id="view-warmup" class="view">
+      <div class="info-card">
+        <h3>Part 1: Low Intensity Cardio (Optional, ~5 Minutes)</h3>
+        <ul>
+          <li>This can be light cycling, walking, the elliptical, etc.</li>
+          <li>Recommended if you have been sitting at work all day and/or live in a cold environment.</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>Part 2: Dynamic Stretching (~5 Minutes)</h3>
+        <p>For workouts where you train the upper body (Push / Pull / Upper), perform the <strong>Upper Body Stretches</strong>. For lower body / leg workouts, perform the <strong>Lower Body Stretches</strong>.</p>
+      </div>
+
+      <div class="section-heading">Upper Body Stretches</div>
+      <div class="stretch-card">
+        <div class="stretch-title">Small Arm Circles</div>
+        <div class="stretch-reps">5 each direction</div>
+        <div class="stretch-desc">Hold your hands sideways and make small circles with them.</div>
+      </div>
+      <div class="stretch-card">
+        <div class="stretch-title">Big Arm Circles</div>
+        <div class="stretch-reps">5 each direction</div>
+        <div class="stretch-desc">Swing your arms in one direction for 5 reps and then do 5 reps in the reverse direction.</div>
+      </div>
+      <div class="stretch-card">
+        <div class="stretch-title">Side Swings</div>
+        <div class="stretch-reps">10 reps</div>
+        <div class="stretch-desc">Cross your arms in front of your body and bring them sideways.</div>
+      </div>
+
+      <div class="section-heading">Lower Body Stretches</div>
+      <div class="stretch-card">
+        <div class="stretch-title">Forward Leg Swings</div>
+        <div class="stretch-reps">5 per side</div>
+        <div class="stretch-desc">Hold onto a fixture by your side for support, swing your leg front and back as far as your leg will go.</div>
+      </div>
+      <div class="stretch-card">
+        <div class="stretch-title">Side Leg Swings</div>
+        <div class="stretch-reps">5 per side</div>
+        <div class="stretch-desc">Hold onto a fixture in front of you for support, swing your leg side to side as far as your leg will go.</div>
+      </div>
+      <div class="stretch-card">
+        <div class="stretch-title">Body Weight Squats</div>
+        <div class="stretch-reps">10 reps</div>
+        <div class="stretch-desc">Squat as deep as possible and do it for 10 reps.</div>
+      </div>
+
+      <div class="info-card" style="margin-top:16px;">
+        <h3>Part 3: Warm Up Sets</h3>
+        <p><strong>3 warm-up sets</strong> are needed only for your <strong>first upper body and lower body exercise</strong>. After that, you do not need to do warm-up sets for the rest of your exercises.</p>
+        <table class="warmup-table">
+          <thead>
+            <tr>
+              <th>Set</th>
+              <th>Weight</th>
+              <th>Reps</th>
+              <th>Rest</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>50% of working weight</td>
+              <td>5 reps</td>
+              <td>2 min</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>70% of working weight</td>
+              <td>3–4 reps</td>
+              <td>2 min</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td>90% of working weight</td>
+              <td>1–2 reps</td>
+              <td>2 min</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. SESSION DAY SELECTOR VIEW -->
+    <div id="view-days" class="view">
+      <div class="day-list-title">Choose your Day of the Week</div>
+      <div id="dayCardsContainer"></div>
+    </div>
+
+    <!-- 4. DAY WORKOUT LOGGING VIEW -->
+    <div id="view-workout" class="view">
+      <div id="workoutCardsContainer"></div>
+    </div>
+
+    <!-- 5. EXERCISE HISTORY VIEW -->
+    <div id="view-history" class="view">
+      <div id="historyContainer"></div>
+    </div>
+
+    <!-- 6. COOL DOWN VIEW -->
+    <div id="view-cooldown" class="view">
+      <div id="cooldownContainer"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = "nithin_k_workout_logs_v2";
+
+    const ROUTINE_DAYS = [
+      {
+        day: 1,
+        title: "DAY 1",
+        subtitle: "6 Exercises • Chest, Shoulders, Triceps, Abs",
+        exercises: [
+          { id: "d1_e1", name: "Incline DB Bench Press", targetReps: "8-10", sets: 3, link: "https://youtu.be/kpzUeELReEA?si=oqCNHDUxy3LW9jUD" },
+          { id: "d1_e2", name: "Seated DB Press", targetReps: "10-12", sets: 2, link: "https://youtu.be/DPXG3BJvl8A?si=qR_fNhmnX01diaQP" },
+          { id: "d1_e3", name: "Cable cross over", targetReps: "10-15", sets: 2, link: "https://youtu.be/JfZjng7jAKs?si=JiZhPhrjPdnJJ_rq" },
+          { id: "d1_e4", name: "DB side lateral raises", targetReps: "10-15", sets: 3, link: "https://youtu.be/zcO3sgAeLA0?si=gyQvEUGsEShduEiz" },
+          { id: "d1_e5", name: "Dual cross body triceps push down", targetReps: "10-15", sets: 4, link: "https://youtu.be/Fua2QlXnn6Y?si=sSkrsbDBktTUlgjB" },
+          { id: "d1_e6", name: "Cable crunches", targetReps: "10-15", sets: 2, link: "https://youtu.be/N9n6a1MkwpU?si=4rejJbsop6M75P2O" }
+        ]
+      },
+      {
+        day: 2,
+        title: "DAY 2",
+        subtitle: "6 Exercises • Back, Biceps, Rear Delts, Forearms",
+        exercises: [
+          { id: "d2_e1", name: "Seated upper back row", targetReps: "8-10", sets: 3, link: "https://youtu.be/Q-5V5T55giY?si=Sturtv27iDUz3h1F" },
+          { id: "d2_e2", name: "Incline DB curl", targetReps: "10-15", sets: 2, link: "https://youtu.be/3D56VDVkQnM?si=Gwpp6uz4biaYir7a" },
+          { id: "d2_e3", name: "Single arm pull down", targetReps: "10-15", sets: 3, link: "https://youtu.be/M9xUoJYtXtc?si=yiTwMKVoO4pywkgm" },
+          { id: "d2_e4", name: "DB curl", targetReps: "10-12", sets: 3, link: "https://youtu.be/qUAzPq4B2aw?si=b9LMzh2ch--LJPjr" },
+          { id: "d2_e5", name: "DB rear delt row", targetReps: "10-15", sets: 2, link: "https://youtu.be/6LTUVaKpRCk?si=SEv9N0J_UkDAXnWD" },
+          { id: "d2_e6", name: "Forearm curls", targetReps: "10-15", sets: 2, link: "https://youtu.be/WVAaKJvToe0?si=kMIHJ00X15w9tJC0" }
+        ]
+      },
+      {
+        day: 3,
+        title: "DAY 3",
+        subtitle: "6 Exercises • Quads, Hamstrings, Calves, Traps",
+        exercises: [
+          { id: "d3_e1", name: "Leg press", targetReps: "10-12", sets: 3, link: "https://youtu.be/0nrW-q7-WRQ?si=Tf2k_YtqKav_UFhw" },
+          { id: "d3_e2", name: "DB RDL", targetReps: "10-12", sets: 3, link: "https://youtu.be/Xu4DxwKWzl4?si=09n-NQwkARMoSgo3" },
+          { id: "d3_e3", name: "Leg Extension", targetReps: "10-15", sets: 2, link: "https://youtu.be/nIalczfM8es?si=AHMQ6a_K2dLanH-K" },
+          { id: "d3_e4", name: "Lying leg curls", targetReps: "10-15", sets: 2, link: "https://youtu.be/aYy3alWRDmk?si=DNwRWFOKS5zSOo9P" },
+          { id: "d3_e5", name: "Smith calf raises", targetReps: "10-15", sets: 3, link: "https://youtu.be/_ChZv2iluM8?si=gLNlRCVdDvOx88FY" },
+          { id: "d3_e6", name: "Smith wide grip shrugs", targetReps: "10-15", sets: 2, link: "https://youtu.be/LI3b05LUdpA?si=VS20hq6AChxWz4vV" }
+        ]
+      },
+      {
+        day: 4,
+        title: "DAY 4",
+        subtitle: "6 Exercises • After Rest Break",
+        exercises: [
+          { id: "d4_e1", name: "Flat DB bench", targetReps: "8-12", sets: 3, link: "https://youtu.be/g14dhC5KYBM?si=X4sGAu1UIe_U-9BT" },
+          { id: "d4_e2", name: "Leg press", targetReps: "10-12", sets: 3, link: "https://youtu.be/0nrW-q7-WRQ?si=Tf2k_YtqKav_UFhw" },
+          { id: "d4_e3", name: "Cable lateral raises", targetReps: "10-20", sets: 3, link: "https://youtu.be/1muit9qEctY?si=ASt2hAb7S8YwobXk" },
+          { id: "d4_e4", name: "Overhead extension", targetReps: "10-15", sets: 4, link: "https://youtu.be/7yoTblFCUQM?si=bITylvXhGg6E4KhD" },
+          { id: "d4_e5", name: "Incline smith press", targetReps: "10-12", sets: 2, link: "https://youtu.be/R53nThQcdZo?si=UY3pTRII8ekCAH6N" },
+          { id: "d4_e6", name: "Cable crunches", targetReps: "10-15", sets: 2, link: "https://youtu.be/N9n6a1MkwpU?si=4rejJbsop6M75P2O" }
+        ]
+      },
+      {
+        day: 5,
+        title: "DAY 5",
+        subtitle: "7 Exercises • Back, Biceps, Hamstrings, Forearms",
+        exercises: [
+          { id: "d5_e1", name: "DB chest supported row", targetReps: "8-10", sets: 3, link: "https://youtu.be/kNvy2_9Ji2w?si=b_8KDbfi_mbdZ99C" },
+          { id: "d5_e2", name: "Bayesian curls", targetReps: "10-15", sets: 2, link: "https://youtu.be/S2CNDlAY8kY?si=Ff92Zkmu4ZsAItso" },
+          { id: "d5_e3", name: "Lying leg curls", targetReps: "10-15", sets: 3, link: "https://youtu.be/aYy3alWRDmk?si=DNwRWFOKS5zSOo9P" },
+          { id: "d5_e4", name: "Seated lat row", targetReps: "10-15", sets: 3, link: "https://youtu.be/ZaEnZ47cDTk?si=80wZkJIERXcJkbBD" },
+          { id: "d5_e5", name: "Hammer curls", targetReps: "10-12", sets: 3, link: "https://youtu.be/OrGL-ymYREg?si=1hW4bQ8g4VHK5NSp" },
+          { id: "d5_e6", name: "DB rear delt row", targetReps: "10-15", sets: 2, link: "https://youtu.be/6LTUVaKpRCk?si=azp9s1YOzLY4mL4f" },
+          { id: "d5_e7", name: "Forearm curls", targetReps: "10-15", sets: 2, link: "https://youtu.be/WVAaKJvToe0?si=kMIHJ00X15w9tJC0" }
+        ]
+      }
+    ];
+
+    const COOLDOWN_LIST = [
+      { name: "Door way pec stretch", sets: "1", reps: "3 Reps each side", link: "https://youtu.be/CEQMx4zFwYs?si=2r0WJ327gJhKJtAm" },
+      { name: "Wrist flexor stretch", sets: "1", reps: "3 Reps each side", link: "https://youtu.be/i-JV2PsFzWA?si=DOPflm6JHoCu6Yve" },
+      { name: "Tricep stretch", sets: "1", reps: "3 Reps each side", link: "https://youtu.be/nbHOmIYMazk?si=G8GdZVQwQNXhhN3l" },
+      { name: "Shoulder stretch", sets: "1", reps: "3 Reps each side", link: "https://youtu.be/XMsBC9-vSDs?feature=shared" },
+      { name: "Quad stretch", sets: "1", reps: "3 Reps each side", link: "https://youtu.be/w-qmLTOhuMg?si=CGCruRMM7ZKELouq" }
+    ];
+
+    let viewStack = ["home"];
+    let selectedDayNum = 1;
+    let selectedExerciseId = null;
+    let userLogs = loadUserLogs();
+
+    function loadUserLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            drafts: parsed.drafts || {},
+            history: parsed.history || {}
+          };
+        }
+      } catch (e) {}
+      return { drafts: {}, history: {} };
+    }
+
+    function saveUserLogs() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(userLogs));
+    }
+
+    function toggleSchedule() {
+      const el = document.getElementById("scheduleContent");
+      const hint = document.getElementById("scheduleHint");
+      const isOpen = el.classList.toggle("open");
+      hint.textContent = isOpen ? "Tap to Hide" : "Tap to View";
+    }
+
+    function openView(viewName, push = true) {
+      if (push && viewStack[viewStack.length - 1] !== viewName) {
+        viewStack.push(viewName);
+      }
+
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + viewName).classList.add("active");
+
+      const backBtn = document.getElementById("backBtn");
+      const titleEl = document.getElementById("topBarTitle");
+
+      backBtn.style.display = viewName === "home" ? "none" : "flex";
+
+      if (viewName === "home") titleEl.textContent = "WORKOUT PLAN";
+      if (viewName === "warmup") titleEl.textContent = "WARMUP PLAN";
+      if (viewName === "days") {
+        titleEl.textContent = "SESSION";
+        renderDayCards();
+      }
+      if (viewName === "workout") {
+        titleEl.textContent = "DAY " + selectedDayNum;
+        renderWorkoutCards();
+      }
+      if (viewName === "history") {
+        const ex = findExerciseById(selectedExerciseId);
+        titleEl.textContent = ex ? ex.name : "HISTORY";
+        renderHistoryView();
+      }
+      if (viewName === "cooldown") {
+        titleEl.textContent = "COOLDOWN";
+        renderCooldown();
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function goBack() {
+      if (viewStack.length > 1) {
+        viewStack.pop();
+        const prev = viewStack[viewStack.length - 1];
+        openView(prev, false);
+      }
+    }
+
+    function findExerciseById(exId) {
+      for (const d of ROUTINE_DAYS) {
+        const found = d.exercises.find(e => e.id === exId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function renderDayCards() {
+      const container = document.getElementById("dayCardsContainer");
+      container.innerHTML = "";
+      ROUTINE_DAYS.forEach(d => {
+        const card = document.createElement("div");
+        card.className = "day-card";
+        card.onclick = () => {
+          selectedDayNum = d.day;
+          openView("workout");
+        };
+        card.innerHTML = `
+          <div class="day-card-left">
+            <div class="day-badge">${d.day}</div>
+            <div>
+              <div class="day-name">${d.title}</div>
+              <div class="day-sub">${d.subtitle}</div>
+            </div>
+          </div>
+          <div class="menu-arrow">›</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function getDraftSets(ex) {
+      if (!userLogs.drafts[ex.id] || userLogs.drafts[ex.id].length !== ex.sets) {
+        userLogs.drafts[ex.id] = Array.from({ length: ex.sets }, () => ({
+          kg: "",
+          rep: "",
+          done: false
+        }));
+      }
+      return userLogs.drafts[ex.id];
+    }
+
+    function renderWorkoutCards() {
+      const container = document.getElementById("workoutCardsContainer");
+      const dayObj = ROUTINE_DAYS.find(d => d.day === selectedDayNum);
+      if (!dayObj) return;
+
+      container.innerHTML = "";
+
+      dayObj.exercises.forEach(ex => {
+        const sets = getDraftSets(ex);
+        const card = document.createElement("div");
+        card.className = "workout-card";
+
+        let totalVol = 0;
+        let rowsHtml = "";
+
+        sets.forEach((s, idx) => {
+          const kgVal = parseFloat(s.kg) || 0;
+          const repVal = parseInt(s.rep, 10) || 0;
+          const vol = Math.round(kgVal * repVal * 100) / 100;
+          totalVol += vol;
+
+          rowsHtml += `
+            <div class="set-grid-row">
+              <div class="cell-box">${idx + 1}</div>
+              <div class="cell-box cell-target">${ex.targetReps}</div>
+              <input class="set-input" type="number" step="0.5" inputmode="decimal" placeholder="0"
+                value="${s.kg}" oninput="onSetInput('${ex.id}', ${idx}, 'kg', this.value)" />
+              <input class="set-input" type="number" inputmode="numeric" placeholder="0"
+                value="${s.rep}" oninput="onSetInput('${ex.id}', ${idx}, 'rep', this.value)" />
+              <div class="vol-cell" id="vol-${ex.id}-${idx}">${vol > 0 ? vol : "-"}</div>
+              <button class="check-btn ${s.done ? "done" : ""}" id="chk-${ex.id}-${idx}"
+                onclick="toggleSetDone('${ex.id}', ${idx})">✓</button>
+            </div>
+          `;
+        });
+
+        const histCount = (userLogs.history[ex.id] || []).length;
+
+        card.innerHTML = `
+          <div class="workout-card-body">
+            <div class="workout-header">
+              <div class="workout-title">${ex.name}</div>
+              <button class="history-btn" title="View Past Workout History & Progress (${histCount})" onclick="openHistory('${ex.id}')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                  <path d="M3 3v5h5"/>
+                  <path d="M12 7v5l4 2"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="set-grid-header">
+              <div>SET</div>
+              <div>REPS</div>
+              <div>KG</div>
+              <div>REP</div>
+              <div>VOL</div>
+              <div></div>
+            </div>
+
+            ${rowsHtml}
+
+            <div class="workout-meta-row">
+              <div class="total-vol-label" id="tot-${ex.id}">Total Volume: ${Math.round(totalVol * 100) / 100}</div>
+              <button class="save-ex-btn" onclick="saveExerciseHistory('${ex.id}')">Save to History</button>
+            </div>
+          </div>
+
+          <a class="tutorial-bar" href="${ex.link}" target="_blank" rel="noopener noreferrer">
+            <span>Tutorial Video</span>
+            <span class="play-pill">▶</span>
+          </a>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function onSetInput(exId, idx, field, value) {
+      const ex = findExerciseById(exId);
+      if (!ex) return;
+      const sets = getDraftSets(ex);
+      sets[idx][field] = value;
+      saveUserLogs();
+
+      let total = 0;
+      sets.forEach((s, i) => {
+        const kg = parseFloat(s.kg) || 0;
+        const rep = parseInt(s.rep, 10) || 0;
+        const vol = Math.round(kg * rep * 100) / 100;
+        total += vol;
+        const vEl = document.getElementById(`vol-${exId}-${i}`);
+        if (vEl) vEl.textContent = vol > 0 ? vol : "-";
+      });
+
+      const tEl = document.getElementById(`tot-${exId}`);
+      if (tEl) tEl.textContent = `Total Volume: ${Math.round(total * 100) / 100}`;
+    }
+
+    function toggleSetDone(exId, idx) {
+      const ex = findExerciseById(exId);
+      if (!ex) return;
+      const sets = getDraftSets(ex);
+      sets[idx].done = !sets[idx].done;
+      saveUserLogs();
+      const btn = document.getElementById(`chk-${exId}-${idx}`);
+      if (btn) btn.classList.toggle("done", sets[idx].done);
+    }
+
+    function saveExerciseHistory(exId) {
+      const ex = findExerciseById(exId);
+      if (!ex) return;
+      const sets = getDraftSets(ex);
+
+      const recorded = sets.map((s, idx) => {
+        const kg = parseFloat(s.kg) || 0;
+        const rep = parseInt(s.rep, 10) || 0;
+        return {
+          set: idx + 1,
+          target: ex.targetReps,
+          kg: kg,
+          rep: rep,
+          volume: Math.round(kg * rep * 100) / 100
+        };
+      });
+
+      const hasData = recorded.some(r => r.kg > 0 || r.rep > 0);
+      if (!hasData) {
+        alert("Enter KG and REP values before saving to history.");
+        return;
+      }
+
+      const totalVol = Math.round(recorded.reduce((sum, r) => sum + r.volume, 0) * 100) / 100;
+
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      const dateStr = `${dd}-${mm}-${yyyy}`;
+
+      if (!userLogs.history[exId]) userLogs.history[exId] = [];
+      userLogs.history[exId].unshift({
+        entryId: Date.now().toString() + "_" + Math.random().toString(36).slice(2, 6),
+        date: dateStr,
+        sets: recorded,
+        totalVolume: totalVol
+      });
+
+      userLogs.drafts[exId] = Array.from({ length: ex.sets }, () => ({
+        kg: "",
+        rep: "",
+        done: false
+      }));
+
+      saveUserLogs();
+      renderWorkoutCards();
+      alert(`Saved! Total Volume: ${totalVol}. Tap the clock icon to view history & progress graph.`);
+    }
+
+    function deleteHistoryEntry(exId, index) {
+      const records = userLogs.history[exId] || [];
+      const target = records[index];
+      if (!target) return;
+
+      if (!confirm(`Delete entry from ${target.date} (Volume: ${target.totalVolume})?`)) return;
+
+      records.splice(index, 1);
+      userLogs.history[exId] = records;
+      saveUserLogs();
+      renderHistoryView();
+    }
+
+    function openHistory(exId) {
+      selectedExerciseId = exId;
+      openView("history");
+    }
+
+    function renderHistoryView() {
+      const container = document.getElementById("historyContainer");
+      const records = userLogs.history[selectedExerciseId] || [];
+
+      if (records.length === 0) {
+        container.innerHTML = `<div class="empty-msg">No previous workout logs saved for this exercise yet.<br><br>Enter your KG and REP in the session screen and tap <strong>Save to History</strong>.</div>`;
+        return;
+      }
+
+      // Chronological order (oldest -> newest) for progress graph
+      const chronological = [...records].reverse();
+      const latestVol = records[0].totalVolume;
+      const bestVol = Math.max(...records.map(r => r.totalVolume));
+
+      let html = `
+        <div class="graph-card">
+          <div class="graph-header">
+            <div class="graph-title">Volume Progress Graph</div>
+            <div class="graph-sub">Latest: <strong>${latestVol}</strong> • Best: <strong>${bestVol}</strong></div>
+          </div>
+          <canvas id="volumeProgressCanvas" class="chart-canvas"></canvas>
+        </div>
+      `;
+
+      records.forEach((rec, idx) => {
+        let rows = "";
+        rec.sets.forEach(s => {
+          rows += `
+            <div class="hist-grid-row">
+              <div class="cell-box">${s.set}</div>
+              <div class="cell-box cell-target">${s.target}</div>
+              <div class="cell-box">${s.kg}</div>
+              <div class="cell-box">${s.rep}</div>
+              <div class="cell-box">${s.volume}</div>
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="history-session-block">
+            <div class="history-top-row">
+              <div>
+                <div class="history-date-label">Date</div>
+                <div class="history-date-val">${rec.date}</div>
+              </div>
+              <button class="del-entry-btn" onclick="deleteHistoryEntry('${selectedExerciseId}', ${idx})">Delete</button>
+            </div>
+            <div class="hist-grid-header">
+              <div>SET</div>
+              <div>REPS</div>
+              <div>KG</div>
+              <div>REP</div>
+              <div>VOLUME</div>
+            </div>
+            ${rows}
+            <div class="hist-total">Total Volume: ${rec.totalVolume}</div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      drawVolumeGraph("volumeProgressCanvas", chronological);
+    }
+
+    function drawVolumeGraph(canvasId, points) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || !points.length) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const width = rect.width || 340;
+      const height = rect.height || 210;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      const padLeft = 44;
+      const padRight = 20;
+      const padTop = 26;
+      const padBottom = 34;
+
+      const plotW = Math.max(40, width - padLeft - padRight);
+      const plotH = Math.max(40, height - padTop - padBottom);
+
+      const values = points.map(p => Number(p.totalVolume) || 0);
+      const maxVal = Math.max(...values);
+      const minVal = Math.min(...values);
+      const upper = maxVal === 0 ? 100 : Math.ceil(maxVal * 1.15);
+      const lower = values.length === 1 ? 0 : Math.max(0, Math.floor(minVal * 0.8));
+      const span = Math.max(1, upper - lower);
+
+      // Horizontal grid lines & Y-axis labels
+      ctx.font = "600 10px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+
+      const ticks = 4;
+      for (let t = 0; t <= ticks; t++) {
+        const ratio = t / ticks;
+        const val = Math.round((upper - ratio * span) * 10) / 10;
+        const y = padTop + ratio * plotH;
+
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(padLeft + plotW, y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#64748b";
+        ctx.fillText(String(val), padLeft - 6, y);
+      }
+
+      const coords = points.map((p, i) => {
+        const x = points.length === 1
+          ? padLeft + plotW / 2
+          : padLeft + (i / (points.length - 1)) * plotW;
+        const y = padTop + ((upper - (Number(p.totalVolume) || 0)) / span) * plotH;
+        return { x, y, vol: p.totalVolume, date: p.date };
+      });
+
+      // Area fill under line
+      if (coords.length > 1) {
+        ctx.fillStyle = "rgba(15, 23, 42, 0.07)";
+        ctx.beginPath();
+        ctx.moveTo(coords[0].x, padTop + plotH);
+        coords.forEach(c => ctx.lineTo(c.x, c.y));
+        ctx.lineTo(coords[coords.length - 1].x, padTop + plotH);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Line stroke
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      coords.forEach((c, idx) => {
+        if (idx === 0) ctx.moveTo(c.x, c.y);
+        else ctx.lineTo(c.x, c.y);
+      });
+      ctx.stroke();
+
+      // Points, value labels, and date labels
+      coords.forEach((c, idx) => {
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Volume label above point
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "700 10px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(String(c.vol), c.x, c.y - 7);
+
+        // Date label on X-axis (show first, last, and middle points to prevent crowding)
+        const showLabel = coords.length <= 5 || idx === 0 || idx === coords.length - 1 || idx === Math.floor(coords.length / 2);
+        if (showLabel) {
+          ctx.fillStyle = "#64748b";
+          ctx.font = "600 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          const shortDate = c.date.slice(0, 5); // DD-MM
+          ctx.fillText(shortDate, c.x, padTop + plotH + 8);
+        }
+      });
+    }
+
+    function renderCooldown() {
+      const container = document.getElementById("cooldownContainer");
+      container.innerHTML = "";
+      COOLDOWN_LIST.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "cooldown-card";
+        card.innerHTML = `
+          <div class="cooldown-title">${item.name}</div>
+          <div class="cooldown-grid">
+            <div>
+              <div class="cd-label">SET</div>
+              <div class="cd-val">${item.sets}</div>
+            </div>
+            <div>
+              <div class="cd-label">REP</div>
+              <div class="cd-val">${item.reps}</div>
+            </div>
+            <div>
+              <div class="cd-label">VIDEO</div>
+              <a class="cd-link" href="${item.link}" target="_blank" rel="noopener noreferrer">Click here</a>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function exportLogs() {
+      const blob = new Blob([JSON.stringify(userLogs, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `nithin-workout-history-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importLogs(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.history) {
+            userLogs = parsed;
+            saveUserLogs();
+            alert("Workout logs restored successfully!");
+            openView("home");
+          } else {
+            alert("Invalid backup file.");
+          }
+        } catch (err) {
+          alert("Could not read file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+  </script>
+</body>
+</html>
